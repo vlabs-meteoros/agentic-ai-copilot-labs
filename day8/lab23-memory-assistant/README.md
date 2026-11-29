@@ -2,10 +2,13 @@
 
 | | |
 |---|---|
-| **Duration** | 70 minutes |
+| **Duration** | 80 minutes |
 | **Topic** | Checkpointing and memory layers: MongoDB checkpointing; short-term, long-term, episodic and semantic memory using Mem0 |
 | **You need** | `MONGODB_URI` from your trainer, the Azure values in the labs' `.env` (same as Day 7), GitHub Copilot |
 | **Files** | `day8\kavericode` (the assistant), `day8\kaveri-leave` (the project it works on), `day8\start-kavericode.ps1`; `test_threads.py` and `solution\` in this folder |
+
+> [!IMPORTANT]
+> This lab is optional. Feel free to explore it whenever you have some free time. You can skip it if your schedule is tight.
 
 ## Objectives
 
@@ -38,7 +41,7 @@ START -> recall -> agent <-> tools -> ...      recall: put long-term memories in
 
 ---
 
-## Task 1: Set up (8 min)
+## Task 1: Set up (18 min)
 
 1. In the **labs repository** window, open `.env` and fill in the two Day 8 values (setup added them):
 
@@ -46,8 +49,8 @@ START -> recall -> agent <-> tools -> ...      recall: put long-term memories in
    MONGODB_URI=<the connection string your trainer gives you>
    PARTICIPANT_ID=<your first name and VM number, for example asha07>
    ```
-
-   Everyone shares one MongoDB cluster; `PARTICIPANT_ID` gives you your **own database**, `kavericode_<your id>`. Save, then:
+   
+   Follow [Setup Guide](https://github.com/vlabs-meteoros/agentic-ai-copilot-labs/blob/main/day8/lab23-memory-assistant/setup_guide.md) and repalce env and save it, then:
 
    ```powershell
    .\.venv\Scripts\Activate.ps1
@@ -61,11 +64,16 @@ START -> recall -> agent <-> tools -> ...      recall: put long-term memories in
    ```powershell
    python -m pytest
    ```
+> [!TIP]
+> If you encounter any failed tests, copy the failure details and ask GitHub Copilot in Agent Mode to investigate and fix the issue. Run `python -m pytest` again after the fix and verify that all tests pass before proceeding.
 
 **Checkpoint:** verify_env prints `MongoDB connection: OK (MongoDB 8.x); your checkpoints go to database kavericode_<your id>`, and the assistant's tests give `12 passed`.
 They need no model, no MongoDB and no network: a scripted fake model, an in-memory checkpointer and a fake memory stand in.
 
 ## Task 2: A first conversation (12 min)
+
+> [!IMPORTANT]
+> Throughout the lab, enter CLI commands such as /history, /checkpoints, /memories, /threads, /rewind, /forget, /quit, and /end only at the you> prompt.
 
 1. In the KaveriCode window's terminal:
 

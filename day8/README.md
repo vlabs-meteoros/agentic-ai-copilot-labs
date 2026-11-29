@@ -4,6 +4,9 @@ Today you scale a RAG service with a **queue** and **background workers**, then 
 **checkpoints** in MongoDB for each conversation, and **long-term memory** with Mem0 across conversations.
 The day ends with a trainer-led discussion on **end-user adoption** (no lab).
 
+> [!IMPORTANT]
+> **[lab22-queue-rag](lab22-queue-rag)** and **[lab23-memory-assistant](lab23-memory-assistant)** are optional. Feel free to explore them whenever you have some free time. You can skip them if your schedule is tight.
+
 ## Before you start (10 min, do this first)
 
 In a VS Code terminal at the repository root:
