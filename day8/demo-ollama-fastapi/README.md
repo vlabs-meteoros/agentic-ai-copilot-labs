@@ -1,15 +1,17 @@
 # Demo: Build and Serve a Local Ollama + FastAPI AI App
 
-A trainer demo for the Day 8 topic *Async and scalable RAG* (about 10 minutes). Participants can try it too if Ollama is installed on their VM.
+> [!IMPORTANT]
+> A trainer demo for the Day 8 topic *Async and scalable RAG* (about 10 minutes). Participants can try it too if Ollama is installed on their VM.
 
 **Ollama** runs open models (Qwen, Llama, Phi, Gemma ...) on your own machine and serves them with the **same API as OpenAI**, at `http://localhost:11434/v1`.
 `app.py` puts a FastAPI web API in front of it, with the ordinary `openai` package: only `base_url` and the model name change.
 
 ## Run it
 
-1. Install Ollama (Windows: `OllamaSetup.exe` from ollama.com, a per-user install), then download a small model:
-
+1. **Install Ollama** on Windows using the PowerShell installer (per-user installation), then download and test a small model:
+   
    ```powershell
+   irm https://ollama.com/install.ps1 | iex
    ollama pull qwen2.5:1.5b      # about 1 GB; on a slow CPU use qwen2.5:0.5b and set $env:OLLAMA_MODEL = "qwen2.5:0.5b"
    ollama run qwen2.5:1.5b "Say hello in Kannada"
    ```

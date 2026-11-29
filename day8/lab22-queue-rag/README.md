@@ -7,6 +7,9 @@
 | **You need** | Setup run today (it installs **Garnet**). The Azure values in the labs' `.env` (same as Day 7). GitHub Copilot |
 | **Files** | `day8\kaveriask` (the app), `day8\start-garnet.ps1`, `day8\start-kaveriask.ps1`; `test_cache.py` and `solution\` in this folder |
 
+> [!IMPORTANT]
+> This lab is optional. Feel free to explore it whenever you have some free time. You can skip it if your schedule is tight.
+
 ## Objectives
 
 * See why an LLM call inside a web request doesn't scale, and what a **blocking call in an async endpoint** does to a FastAPI app
@@ -47,7 +50,7 @@ same protocol. Your VM runs Garnet; the code uses the ordinary `redis` Python pa
    ```
 
    **Leave this terminal open** for the whole lab. It shows the Garnet logo and *Ready to accept connections*.
-2. In **another** terminal of the labs window, make your copy of the app:
+2. In the **same labs repository window**, open another terminal using the + button.
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\day8\start-kaveriask.ps1
@@ -92,6 +95,10 @@ once taken: if the worker died, the job would be lost. With `BLMOVE` it stays in
 Copilot should notice that `ask_sync` is `async def` but calls slow synchronous code: keep that in mind for Task 3.
 
 ## Task 3: The synchronous design under load (12 min)
+
+> [!NOTE]
+> **Mini Task: Terminal Switching**
+> You will work across multiple VS Code windows and terminals. **Before pasting a command, check which terminal is active and whether it is running a process. If it does not accept your command, switch to another terminal or open one using the **+** button**. Keep running processes uninterrupted and identify where each command belongs.
 
 For load tests you'll use the **fake model**: it waits 1.5 seconds like a real one, quotes the best article, and costs nothing. (Task 5 uses the real one.)
 
