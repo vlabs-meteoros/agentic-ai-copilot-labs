@@ -1,0 +1,9 @@
+[project]
+name = "kaveriask"
+version = "1.0.0"
+description = "KaveriAsk: the Kaveri Systems helpdesk knowledge base, answered through a queue by background workers"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

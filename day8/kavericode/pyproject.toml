@@ -1,0 +1,9 @@
+[project]
+name = "kavericode"
+version = "1.0.0"
+description = "KaveriCode: a terminal coding assistant with memory (LangGraph, MongoDB checkpoints, Mem0)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

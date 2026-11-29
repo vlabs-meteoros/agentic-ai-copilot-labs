@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KaveriAsk</title>
+<link rel="icon" href="data:,">
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 2rem auto; max-width: 860px; color: #1d2733; }
+  h1 { margin-bottom: 0.2rem; }
+  .sub { color: #5b6b7c; margin-top: 0; }
+  form { display: flex; gap: 0.5rem; margin: 1.2rem 0; }
+  input[type=text] { flex: 1; padding: 0.55rem; font-size: 1rem; }
+  button { padding: 0.55rem 1rem; font-size: 1rem; cursor: pointer; }
+  #stats { display: flex; gap: 1rem; margin: 1rem 0; }
+  .tile { border: 1px solid #d4dbe3; border-radius: 6px; padding: 0.5rem 0.8rem; min-width: 90px; }
+  .tile b { display: block; font-size: 1.4rem; }
+  .job { border: 1px solid #d4dbe3; border-radius: 6px; padding: 0.7rem 0.9rem; margin: 0.6rem 0; }
+  .status { font-weight: 600; text-transform: uppercase; font-size: 0.8rem; }
+  .queued { color: #8a6d00; } .processing { color: #0b5cad; } .done { color: #1a7f37; } .failed { color: #b42318; }
+  .meta { color: #5b6b7c; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<h1>KaveriAsk</h1>
+<p class="sub">Ask the Kaveri Systems helpdesk. Questions go on a queue; background workers answer them.</p>
+
+<form id="ask">
+  <input type="text" id="question" placeholder="How do I connect to the VPN from home?" minlength="3" maxlength="500" required>
+  <button>Ask</button>
+</form>
+
+<div id="stats">
+  <div class="tile">Queued<b id="s-queued">-</b></div>
+  <div class="tile">Processing<b id="s-processing">-</b></div>
+  <div class="tile">Workers<b id="s-workers">-</b></div>
+  <div class="tile">Done<b id="s-done">-</b></div>
+  <div class="tile">Failed<b id="s-failed">-</b></div>
+</div>
+
+<div id="jobs"></div>
+
+<script>
+const jobsDiv = document.getElementById("jobs");
+
+function escapeHtml(text) {
+  return String(text ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+
+function render(box, job) {
+  const meta = (job.sources || []).map(s => `${s.id} ${escapeHtml(s.title)}`);
+  if (job.worker) meta.push("worker " + escapeHtml(job.worker));
+  if (job.total_seconds !== undefined) meta.push(job.total_seconds + " s");
+  if (job.cached) meta.push("from the cache");
+  box.innerHTML = `
+    <div><span class="status ${job.status}">${job.status}</span> ${escapeHtml(job.question)}</div>
+    ${job.answer ? `<p>${escapeHtml(job.answer)}</p>` : ""}
+    ${job.error ? `<p class="failed">${escapeHtml(job.error)}</p>` : ""}
+    <div class="meta">${meta.join(" · ")}</div>`;
+}
+
+async function follow(jobId, box) {
+  for (;;) {
+    const job = await (await fetch(`/jobs/${jobId}`)).json();
+    render(box, job);
+    if (job.status === "done" || job.status === "failed") return;
+    await new Promise(r => setTimeout(r, 700));
+  }
+}
+
+document.getElementById("ask").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const input = document.getElementById("question");
+  const question = input.value.trim();
+  const response = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question})});
+  const body = await response.json();
+  const box = document.createElement("div");
+  box.className = "job";
+  jobsDiv.prepend(box);
+  if (!response.ok) { box.textContent = "Error: " + JSON.stringify(body.detail); return; }
+  input.value = "";
+  follow(body.job_id, box);
+});
+
+async function refreshStats() {
+  try {
+    const s = await (await fetch("/stats")).json();
+    for (const name of ["queued", "processing", "done", "failed"]) document.getElementById("s-" + name).textContent = s[name];
+    document.getElementById("s-workers").textContent = s.workers.length;
+  } catch (e) { /* the API restarted: try again next time */ }
+}
+refreshStats();
+setInterval(refreshStats, 1000);
+</script>
+</body>
+</html>

@@ -55,16 +55,15 @@ If activation is blocked, run `Set-ExecutionPolicy -Scope Process Bypass` in tha
 
 ## Repository layout
 
-```
 agentic-ai-copilot-labs/
-├── README.md                       <-- you are here
+├── README.md
 ├── requirements.txt
-├── .env.example                    <-- copied to .env by setup (never commit .env)
+├── .env.example                  <-- copied to .env by setup (never commit .env)
 │
 ├── setup/
-│   ├── setup-windows.ps1           <-- one-time VM setup
-│   ├── verify_env.py               <-- environment check (--azure, --neo4j)
-│   ├── prefetch_assets.py          <-- pre-download models and datasets
+│   ├── setup-windows.ps1
+│   ├── verify_env.py
+│   ├── prefetch_assets.py
 │   └── requirements-tested.txt
 │
 ├── copilot-studio-labs/
@@ -73,6 +72,11 @@ agentic-ai-copilot-labs/
 │   │       ├── lab00-ILT-setup.md
 │   │       └── lab01-create-agents.md
 │   └── media/
+│
+├── capstone-project-statements/
+│   ├── README.md
+│   ├── 01-credit-limit-review.md
+│   └── 02-legal-document-review.md
 │
 ├── day1/
 │   ├── lab00-environment-setup/
@@ -109,12 +113,22 @@ agentic-ai-copilot-labs/
 │   ├── lab16-consolidate-refactor/
 │   ├── lab17-debug-tdd-sca/
 │   └── lab18-issues-security-review/
-└── day7/                      
-    ├── start-kaverirooms.ps1   <- copies the KaveriRooms app (JavaScript) to Desktop\kaverirooms (Lab 19)
-    ├── start-kaveriassets.ps1  <- copies the KaveriAssets app (Python) to Desktop\kaveriassets (Labs 20-21)
-    ├── kaverirooms/            <- meeting-room booking: Node.js, no packages (starting point, don't edit here)
-    ├── kaveriassets/           <- the IT asset register (starting point, don't edit here)
-    ├── lab19-spec-kit/
-    ├── lab20-add-features/
-    └── lab21-ai-agent/
+├── day7/
+│   ├── start-kaverirooms.ps1   <- copies the KaveriRooms app (JavaScript) to Desktop\kaverirooms (Lab 19)
+│   ├── start-kaveriassets.ps1  <- copies the KaveriAssets app (Python) to Desktop\kaveriassets (Labs 20-21)
+│   ├── kaverirooms/            <- meeting-room booking: Node.js, no packages (starting point, don't edit here)
+│   ├── kaveriassets/           <- the IT asset register (starting point, don't edit here)
+│   ├── lab19-spec-kit/
+│   ├── lab20-add-features/
+│   └── lab21-ai-agent/
+└── day8/
+    ├── start-garnet.ps1
+    ├── start-kaveriask.ps1
+    ├── start-kavericode.ps1
+    ├── kaveriask/              <- Helpdesk RAG with a queue and workers (Lab 22 starting point; don't edit here)
+    ├── kavericode/             <- Terminal coding assistant with memory (Lab 23 starting point; don't edit here)
+    ├── kaveri-leave/           <- Small project KaveriCode works on (Lab 23 starting point; don't edit here)
+    ├── demo-ollama-fastapi/    <- Trainer demo: local model behind FastAPI
+    ├── lab22-queue-rag/
+    └── lab23-memory-assistant/
 ```
