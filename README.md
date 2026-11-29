@@ -14,8 +14,6 @@ All labs run on the provided **Windows VM in VS Code**.
 | **7** | GitHub Copilot with JavaScript (Spec Kit) and Python, GitHub Copilot Agents | [Day 7 labs](day7/README.md) (start with **Before you start**) |
 | **8** | Async and scalable RAG (queues, workers, FastAPI), Checkpointing and memory layers (MongoDB, Mem0), End-user adoption | [Day 8 labs](day8/README.md) (start with **Before you start**) |
 | **9** | ILT Setup, Agent Creation, Topic Management, Knowledge Integration | [README.md](copilot-studio-labs/Resources/Modules/README.md) (start with **Before you start**) |
-| **10**| Capstone Problem Statements | |
-
 ---
 
 ## Getting started
