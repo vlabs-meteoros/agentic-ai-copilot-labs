@@ -55,6 +55,7 @@ If activation is blocked, run `Set-ExecutionPolicy -Scope Process Bypass` in tha
 
 ## Repository layout
 
+```
 agentic-ai-copilot-labs/
 ├── README.md
 ├── requirements.txt
